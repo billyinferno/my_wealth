@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:my_wealth/_index.g.dart';
 
 class StockChart extends StatelessWidget {

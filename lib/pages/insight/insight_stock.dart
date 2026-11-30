@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_wealth/pages/insight/insight_stock_page/insight_stock_latest_split.dart';
 import 'package:provider/provider.dart';
 import 'package:my_wealth/_index.g.dart';

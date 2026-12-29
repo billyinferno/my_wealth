@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:my_wealth/utils/icon/my_ionicons.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:provider/provider.dart';
 import 'package:my_wealth/_index.g.dart';
 
@@ -156,18 +157,20 @@ class SearchCompanyListReksadanaPageState extends State<SearchCompanyListReksada
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: <Widget>[
                   Expanded(
-                    child: CupertinoSearchTextField(
-                      controller: _textController,
-                      onChanged: ((value) {
-                        _filterData();
-                      }),
-                      style: const TextStyle(
-                        color: textPrimary,
-                        fontFamily: '--apple-system'
-                      ),
-                      decoration: BoxDecoration(
-                        color: primaryColor,
-                        borderRadius: BorderRadius.circular(10),
+                    child: PointerInterceptor(
+                      child: CupertinoSearchTextField(
+                        controller: _textController,
+                        onChanged: ((value) {
+                          _filterData();
+                        }),
+                        style: const TextStyle(
+                          color: textPrimary,
+                          fontFamily: '--apple-system'
+                        ),
+                        decoration: BoxDecoration(
+                          color: primaryColor,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
                     ),
                   ),

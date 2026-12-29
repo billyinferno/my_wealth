@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:my_wealth/utils/icon/my_ionicons.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:provider/provider.dart';
 import 'package:my_wealth/_index.g.dart';
 
@@ -144,28 +145,30 @@ class _SearchCompanyListSahamPageState extends State<SearchCompanyListSahamPage>
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: <Widget>[
                   Expanded(
-                    child: CupertinoSearchTextField(
-                      controller: _textController,
-                      onChanged: ((value) {
-                        if (value.length >= 3) {
-                          setState(() {
-                            _searchList(value);
-                          });
-                        }
-                        else {
-                          // if less than 3, then we will return the value of filter list
-                          // with all the fave list.
-                          _setFilterList(_faveList);
-                        }
-                      }),
-                      suffixMode: OverlayVisibilityMode.editing,
-                      style: const TextStyle(
-                        color: textPrimary,
-                        fontFamily: '--apple-system'
-                      ),
-                      decoration: BoxDecoration(
-                        color: primaryColor,
-                        borderRadius: BorderRadius.circular(10),
+                    child: PointerInterceptor(
+                      child: CupertinoSearchTextField(
+                        controller: _textController,
+                        onChanged: ((value) {
+                          if (value.length >= 3) {
+                            setState(() {
+                              _searchList(value);
+                            });
+                          }
+                          else {
+                            // if less than 3, then we will return the value of filter list
+                            // with all the fave list.
+                            _setFilterList(_faveList);
+                          }
+                        }),
+                        suffixMode: OverlayVisibilityMode.editing,
+                        style: const TextStyle(
+                          color: textPrimary,
+                          fontFamily: '--apple-system'
+                        ),
+                        decoration: BoxDecoration(
+                          color: primaryColor,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
                     ),
                   ),

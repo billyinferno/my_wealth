@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:my_wealth/_index.g.dart';
 import 'package:my_wealth/utils/icon/my_ionicons.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 
 class CompanyDetailSahamFindOtherPage extends StatefulWidget {
   final Object? args;
@@ -90,30 +91,32 @@ class _CompanyDetailSahamFindOtherPageState extends State<CompanyDetailSahamFind
             const SizedBox(height: 10,),
             Container(
               padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-              child: CupertinoSearchTextField(
-                controller: _textController,
-                onChanged: ((value) {
-                  if (value.length >= 3) {
-                    searchList(value);
-                  }
-                  else {
-                    setState(() {
-                      _filterList = List<OtherCompanyInfo>.from(_similarList);
-                    });
-                  }
-                }),
-                suffixIcon: Icon(
-                  MyIonicons(MyIoniconsData.trash_bin_outline).data,
-                  color: secondaryColor,
-                ),
-                suffixMode: OverlayVisibilityMode.editing,
-                style: const TextStyle(
-                  color: textPrimary,
-                  fontFamily: '--apple-system'
-                ),
-                decoration: BoxDecoration(
-                  color: primaryLight,
-                  borderRadius: BorderRadius.circular(10),
+              child: PointerInterceptor(
+                child: CupertinoSearchTextField(
+                  controller: _textController,
+                  onChanged: ((value) {
+                    if (value.length >= 3) {
+                      searchList(value);
+                    }
+                    else {
+                      setState(() {
+                        _filterList = List<OtherCompanyInfo>.from(_similarList);
+                      });
+                    }
+                  }),
+                  suffixIcon: Icon(
+                    MyIonicons(MyIoniconsData.trash_bin_outline).data,
+                    color: secondaryColor,
+                  ),
+                  suffixMode: OverlayVisibilityMode.editing,
+                  style: const TextStyle(
+                    color: textPrimary,
+                    fontFamily: '--apple-system'
+                  ),
+                  decoration: BoxDecoration(
+                    color: primaryLight,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
             ),

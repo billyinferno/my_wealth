@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:my_wealth/_index.g.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 
 class CompanyDetailFindOtherPage extends StatefulWidget {
   final Object? args;
@@ -80,26 +81,28 @@ class _CompanyDetailFindOtherPageState extends State<CompanyDetailFindOtherPage>
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: <Widget>[
-              CupertinoSearchTextField(
-                controller: _textController,
-                onChanged: ((value) {
-                  if (value.length >= 3) {
-                    _searchList(value);
-                  }
-                  else {
-                    setState(() {
-                      _filterList = _companyList.toList();
-                    });
-                  }
-                }),
-                suffixMode: OverlayVisibilityMode.editing,
-                style: const TextStyle(
-                  color: textPrimary,
-                  fontFamily: '--apple-system'
-                ),
-                decoration: BoxDecoration(
-                  color: primaryLight,
-                  borderRadius: BorderRadius.circular(10),
+              PointerInterceptor(
+                child: CupertinoSearchTextField(
+                  controller: _textController,
+                  onChanged: ((value) {
+                    if (value.length >= 3) {
+                      _searchList(value);
+                    }
+                    else {
+                      setState(() {
+                        _filterList = _companyList.toList();
+                      });
+                    }
+                  }),
+                  suffixMode: OverlayVisibilityMode.editing,
+                  style: const TextStyle(
+                    color: textPrimary,
+                    fontFamily: '--apple-system'
+                  ),
+                  decoration: BoxDecoration(
+                    color: primaryLight,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
               const SizedBox(height: 10,),

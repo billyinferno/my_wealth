@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:my_wealth/_index.g.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 
 class IndexFindOtherPage extends StatefulWidget {
   const IndexFindOtherPage({super.key});
@@ -62,26 +63,28 @@ class _IndexFindOtherPageState extends State<IndexFindOtherPage> {
           children: <Widget>[
             Container(
               padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
-              child: CupertinoSearchTextField(
-                controller: _textController,
-                onChanged: ((value) {
-                  if (value.length >= 2) {
-                    _searchList(value);
-                  }
-                  else {
-                    setState(() {
-                      _filterList = _indexList.toList();
-                    });
-                  }
-                }),
-                suffixMode: OverlayVisibilityMode.editing,
-                style: const TextStyle(
-                  color: textPrimary,
-                  fontFamily: '--apple-system'
-                ),
-                decoration: BoxDecoration(
-                  color: primaryLight,
-                  borderRadius: BorderRadius.circular(10),
+              child: PointerInterceptor(
+                child: CupertinoSearchTextField(
+                  controller: _textController,
+                  onChanged: ((value) {
+                    if (value.length >= 2) {
+                      _searchList(value);
+                    }
+                    else {
+                      setState(() {
+                        _filterList = _indexList.toList();
+                      });
+                    }
+                  }),
+                  suffixMode: OverlayVisibilityMode.editing,
+                  style: const TextStyle(
+                    color: textPrimary,
+                    fontFamily: '--apple-system'
+                  ),
+                  decoration: BoxDecoration(
+                    color: primaryLight,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
             ),

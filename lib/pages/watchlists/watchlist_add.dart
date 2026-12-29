@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:my_wealth/utils/icon/my_ionicons.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:provider/provider.dart';
 import 'package:my_wealth/_index.g.dart';
 
@@ -99,23 +100,25 @@ class WatchlistAddPageState extends State<WatchlistAddPage> {
           children: <Widget>[
             Container(
               padding: const EdgeInsets.all(10),
-              child: CupertinoSearchTextField(
-                controller: _textController,
-                backgroundColor: primaryDark,
-                style: const TextStyle(
-                  color: textPrimary,
-                  fontFamily: '--apple-system',
+              child: PointerInterceptor(
+                child: CupertinoSearchTextField(
+                  controller: _textController,
+                  backgroundColor: primaryDark,
+                  style: const TextStyle(
+                    color: textPrimary,
+                    fontFamily: '--apple-system',
+                  ),
+                  onChanged: ((searchText) {
+                    if(searchText.isNotEmpty && searchText.length >= 3) {
+                      // perform filter on the result
+                      _searchCompany(searchText);
+                    }
+                    else {
+                      // set back to list all company
+                      _setSearchResult(_companyList);
+                    }
+                  }),
                 ),
-                onChanged: ((searchText) {
-                  if(searchText.isNotEmpty && searchText.length >= 3) {
-                    // perform filter on the result
-                    _searchCompany(searchText);
-                  }
-                  else {
-                    // set back to list all company
-                    _setSearchResult(_companyList);
-                  }
-                }),
               ),
             ),
             Container(

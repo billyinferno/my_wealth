@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:my_wealth/_index.g.dart';
 import 'package:my_wealth/utils/icon/my_ionicons.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 
 enum SortBoxType {
   ascending,
@@ -258,19 +259,21 @@ class _SortBoxState extends State<SortBox> {
                 const SizedBox(
                   height: 10,
                 ),
-                CupertinoSearchTextField(
-                  controller: _filterTextController,
-                  backgroundColor: widget.txtBgColor,
-                  style: const TextStyle(
-                    color: textPrimary,
-                    fontFamily: '--apple-system',
+                PointerInterceptor(
+                  child: CupertinoSearchTextField(
+                    controller: _filterTextController,
+                    backgroundColor: widget.txtBgColor,
+                    style: const TextStyle(
+                      color: textPrimary,
+                      fontFamily: '--apple-system',
+                    ),
+                    onChanged: ((searchText) {
+                      if (widget.onTextFilterChanged != null)
+                      {
+                        widget.onTextFilterChanged!.call(searchText);
+                      }
+                    }),
                   ),
-                  onChanged: ((searchText) {
-                    if (widget.onTextFilterChanged != null)
-                    {
-                      widget.onTextFilterChanged!.call(searchText);
-                    }
-                  }),
                 ),
               ],
             ),

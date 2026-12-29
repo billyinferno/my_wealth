@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:provider/provider.dart';
 import 'package:my_wealth/_index.g.dart';
 
@@ -99,29 +100,31 @@ class _SearchCompanyListCryptoPageState extends State<SearchCompanyListCryptoPag
             const SizedBox(height: 10,),
             Container(
               padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
-              child: CupertinoSearchTextField(
-                controller: _textController,
-                onChanged: ((value) {
-                  // for crypto we can search when it matched "2", as the code usually will be at least "3"
-                  if (value.length >= 2) {
-                    setState(() {
-                      _searchList(value);
-                    });
-                  }
-                  else {
-                    // if less than 3, then we will return the value of filter list
-                    // with all the fave list.
-                    _setFilterList(_faveList);
-                  }
-                }),
-                suffixMode: OverlayVisibilityMode.editing,
-                style: const TextStyle(
-                  color: textPrimary,
-                  fontFamily: '--apple-system'
-                ),
-                decoration: BoxDecoration(
-                  color: primaryLight,
-                  borderRadius: BorderRadius.circular(10),
+              child: PointerInterceptor(
+                child: CupertinoSearchTextField(
+                  controller: _textController,
+                  onChanged: ((value) {
+                    // for crypto we can search when it matched "2", as the code usually will be at least "3"
+                    if (value.length >= 2) {
+                      setState(() {
+                        _searchList(value);
+                      });
+                    }
+                    else {
+                      // if less than 3, then we will return the value of filter list
+                      // with all the fave list.
+                      _setFilterList(_faveList);
+                    }
+                  }),
+                  suffixMode: OverlayVisibilityMode.editing,
+                  style: const TextStyle(
+                    color: textPrimary,
+                    fontFamily: '--apple-system'
+                  ),
+                  decoration: BoxDecoration(
+                    color: primaryLight,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
             ),

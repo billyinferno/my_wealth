@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:my_wealth/utils/icon/my_ionicons.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:provider/provider.dart';
 import 'package:my_wealth/_index.g.dart';
 
@@ -60,20 +61,22 @@ class _UpdateBotPageState extends State<UpdateBotPage> {
                   width: 1.0,
                   style: BorderStyle.solid,
                 )),
-                child: TextFormField(
-                  controller: _controller,
-                  showCursor: true,
-                  cursorColor: secondaryColor,
-                  keyboardType:
-                      const TextInputType.numberWithOptions(decimal: true),
-                  keyboardAppearance: Brightness.dark,
-                  textAlign: TextAlign.right,
-                  decoration: const InputDecoration(
-                    border: OutlineInputBorder(
-                      borderSide: BorderSide.none,
+                child: PointerInterceptor(
+                  child: TextFormField(
+                    controller: _controller,
+                    showCursor: true,
+                    cursorColor: secondaryColor,
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    keyboardAppearance: Brightness.dark,
+                    textAlign: TextAlign.right,
+                    decoration: const InputDecoration(
+                      border: OutlineInputBorder(
+                        borderSide: BorderSide.none,
+                      ),
+                      focusColor: secondaryColor,
+                      hintText: "Token Bot",
                     ),
-                    focusColor: secondaryColor,
-                    hintText: "Token Bot",
                   ),
                 ),
               ),

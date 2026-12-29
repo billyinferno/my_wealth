@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:my_wealth/_index.g.dart';
 import 'package:my_wealth/utils/icon/my_ionicons.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 
 class WatchlistDetailCreateTextFields extends StatelessWidget {
   final TextEditingController controller;
@@ -103,25 +104,27 @@ class WatchlistDetailCreateTextFields extends StatelessWidget {
           ),
           const SizedBox(width: 10,),
           Expanded(
-            child: TextFormField(
-              controller: controller,
-              showCursor: true,
-              cursorColor: secondaryColor,
-              keyboardType: TextInputType.numberWithOptions(decimal: isDecimal),
-              keyboardAppearance: Brightness.dark,
-              textAlign: TextAlign.right,
-              decoration: InputDecoration(
-                border: const OutlineInputBorder(
-                  borderSide: BorderSide.none,
+            child: PointerInterceptor(
+              child: TextFormField(
+                controller: controller,
+                showCursor: true,
+                cursorColor: secondaryColor,
+                keyboardType: TextInputType.numberWithOptions(decimal: isDecimal),
+                keyboardAppearance: Brightness.dark,
+                textAlign: TextAlign.right,
+                decoration: InputDecoration(
+                  border: const OutlineInputBorder(
+                    borderSide: BorderSide.none,
+                  ),
+                  focusColor: secondaryColor,
+                  hintText: currHintText,
+                  hintStyle: const TextStyle(
+                    color: primaryLight,
+                    fontStyle: FontStyle.italic,
+                  )
                 ),
-                focusColor: secondaryColor,
-                hintText: currHintText,
-                hintStyle: const TextStyle(
-                  color: primaryLight,
-                  fontStyle: FontStyle.italic,
-                )
+                inputFormatters: formatter,
               ),
-              inputFormatters: formatter,
             ),
           ),
         ],
